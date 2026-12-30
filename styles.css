@@ -1746,29 +1746,411 @@ input:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Verified Product Refactor Additions (Header, Highlights, 30 cm Tabletop)
+   ========================================================================== */
+.brand-mark--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.brand-mark--left .brand-mark__word {
+  padding-left: 0;
+  font-size: 25px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge--bestseller {
+  background: var(--woody);
+  color: var(--white-rock);
+}
+
+.hero-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--walnut);
+}
+
+.hero-rating-row .stars {
+  font-weight: 700;
+  color: var(--woody);
+}
+
+.rating-sep {
+  opacity: 0.45;
+}
+
+.hero-price-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--alabaster);
+  border: 1px solid var(--sand-border);
+}
+
+.hero-price {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--woody);
+  line-height: 1;
+  margin-right: 8px;
+}
+
+.hero-tax {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-split-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(67, 44, 54, 0.08);
+  font-size: 12px;
+  color: var(--woody);
+}
+
+.hero-frame--drum {
+  aspect-ratio: 1 / 1;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+/* Highlights 5-Point Atelier Grid */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hl-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-md);
+  background: var(--white-rock);
+  border: 1px solid var(--sand-border);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.hl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.hl-card--wide {
+  grid-column: span 2;
+  background: var(--woody);
+  border-color: var(--woody);
+  color: var(--white-rock);
+}
+
+.hl-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--walnut);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.hl-card--wide .hl-num {
+  color: var(--walnut-light);
+}
+
+.hl-card h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--woody);
+  margin-bottom: 6px;
+}
+
+.hl-card--wide h3 {
+  color: var(--white-rock);
+}
+
+.hl-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hl-card--wide p {
+  color: var(--muted-on-dark);
+}
+
+/* Soft White Halo Buttons */
+.halo-btn {
+  padding: 5px 11px;
+  font-size: 10px;
+}
+
+/* Exact 30 cm (1 Foot) Tabletop Footprint Visualizer */
+.desk-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 36px 20px 24px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--sand-border);
+  background-color: var(--white-rock);
+  background-image: linear-gradient(rgba(67, 44, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 44, 54, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.desk-surface {
+  position: relative;
+  height: 192px;
+  width: min(100%, 480px);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #d7c7b5, #cbb8a2);
+  border: 2px solid var(--woody);
+  box-shadow: 0 18px 36px rgba(46, 29, 37, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.4s var(--ease), height 0.4s var(--ease);
+}
+
+.desk-stage[data-surface="reception"] .desk-surface {
+  width: min(100%, 480px); /* 150 x 60 cm (3.2 px/cm) */
+  height: 192px;
+}
+
+.desk-stage[data-surface="desktop"] .desk-surface {
+  width: min(100%, 384px); /* 120 x 60 cm */
+  height: 192px;
+}
+
+.desk-stage[data-surface="console"] .desk-surface {
+  width: min(100%, 360px); /* 90 x 40 cm (4 px/cm) */
+  height: 160px;
+}
+
+/* Accurate 30 cm circular drum proportional to each desk */
+.drum-footprint {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--woody);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.55), 0 10px 22px rgba(46, 29, 37, 0.35);
+  transition: width 0.4s var(--ease), height 0.4s var(--ease);
+  z-index: 2;
+}
+
+.desk-stage[data-surface="console"] .drum-footprint {
+  width: 112px;
+  height: 112px;
+}
+
+.drum-footprint__inner {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle, #f6efe4 0%, #cfc0af 100%);
+}
+
+.drum-dim-label {
+  position: absolute;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--woody);
+  background: rgba(246, 241, 234, 0.9);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.desk-prop {
+  position: absolute;
+  border-radius: 6px;
+  border: 1px dashed rgba(67, 44, 54, 0.4);
+  background: rgba(246, 241, 234, 0.5);
+  color: var(--woody);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  text-align: center;
+}
+
+.desk-prop--monitor {
+  left: 16px;
+  top: 22px;
+  width: 108px;
+  height: 46px;
+}
+
+.desk-prop--accent {
+  right: 16px;
+  bottom: 20px;
+  width: 78px;
+  height: 42px;
+}
+
+.desk-stage[data-surface="console"] .desk-prop--monitor {
+  width: 72px;
+  height: 40px;
+}
+
+.desk-stage[data-surface="console"] .desk-prop--accent {
+  width: 60px;
+  height: 36px;
+}
+
+/* Buy Box Verified Additions */
+.buy-tagline {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.split-callout {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(67, 44, 54, 0.06);
+  border-left: 3px solid var(--woody);
+  margin-bottom: 20px;
+}
+
+.split-callout strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--woody);
+  margin-bottom: 3px;
+}
+
+.split-callout p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.finish-note {
+  margin-top: 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.custom-finish-input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--sand-border);
+  background: var(--alabaster);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--woody);
+}
+
+.locked-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--alabaster);
+  border: 1px solid var(--sand-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--woody);
+}
+
+.modal-row-highlight {
+  margin-top: 4px;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--sand-border);
+  font-size: 15px;
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: brightness(0) invert(0.92) sepia(0.12);
+}
+
+@media (max-width: 980px) {
+  .header-nav {
+    display: none;
+  }
+  .highlights-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hl-card--wide {
+    grid-column: span 2;
+  }
+}
+
 @media (max-width: 640px) {
-  .floorplan-stage {
-    padding: 20px 10px 58px;
-    gap: 10px;
+  .highlights-grid {
+    grid-template-columns: 1fr;
   }
-  .fp-sofa--top,
-  .fp-sofa--bottom {
-    width: 170px;
-    height: 36px;
+  .hl-card--wide {
+    grid-column: span 1;
   }
-  .fp-sofa--left,
-  .fp-sofa--right {
-    width: 34px;
-    height: 76px;
-    font-size: 8.5px;
+  .desk-prop--monitor,
+  .desk-prop--accent {
+    display: none;
   }
-  .fp-table {
-    width: 120px;
-    height: 120px;
+  .hero-price {
+    font-size: 27px;
   }
-  .floorplan-stage[data-layout="hotel"] .fp-table {
-    width: 132px;
-    height: 132px;
+  .gallery-thumbs {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

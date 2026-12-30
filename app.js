@@ -1,62 +1,139 @@
 /* ==========================================================================
    TARANG — Static Single-Product Funnel Controller
-   Edit TARANG_CONFIG below to update pricing, WhatsApp number, or finishes.
+   Verified Product: Tarang Basic Reception Table (1 ft / 30 cm · ₹15,000)
    ========================================================================== */
 const TARANG_CONFIG = {
   productName: "Tarang Basic Reception Table",
-  priceLabel: "₹ [Confirm Final Price]", // e.g. "₹64,999"
-  priceNote: "Incl. white-glove pan-India delivery · GST as applicable",
-  whatsappNumber: "918121514692", // +91 81215 14692 (verified from tarang.online)
-  selectedFinish: "Classic Walnut",
-  selectedSize: "Reception Standard",
+  unitFullPrice: 15000,
+  unitAdvancePrice: 7500,
+  scaleLabel: "1 foot / 30 cm",
+  whatsappNumber: "918121514692", // +91 81215 14692 (Sreevia AI Technologies Pvt. Ltd.)
+  selectedFinish: "Walnut Dark",
+  customFinishNote: "",
+  selectedSurface: "Reception Desk (150×60 cm)",
+  selectedHalo: "Soft White",
+  paymentMode: "split", // "split" (50% advance) | "full" (100% full payment)
   qty: 1,
 };
 
-/* ---------- Affiliate Referral Detection (?ref= / ?utm_source=) ---------- */
+const formatINR = (num) => `₹${Number(num).toLocaleString("en-IN")}`;
+
+/* ---------- Affiliate Referral Detection (?ref= / ?aff=) ---------- */
 const params = new URLSearchParams(window.location.search);
 const refCode = params.get("ref") || params.get("aff") || "";
-if (refCode) {
-  sessionStorage.setItem("tarang_ref", refCode);
-}
+if (refCode) sessionStorage.setItem("tarang_ref", refCode);
 const activeRef = refCode || sessionStorage.getItem("tarang_ref") || "";
 
-function buildWhatsAppUrl(customText) {
-  const refSuffix = activeRef ? ` (Referral: ${activeRef})` : "";
-  const msg =
-    customText ||
-    `Hi Tarang Team, I'm interested in the ${TARANG_CONFIG.productName} (${TARANG_CONFIG.selectedFinish}, Qty: ${TARANG_CONFIG.qty}). Could you share the final pricing, dimensions & delivery timeline?${refSuffix}`;
-  return `https://wa.me/${TARANG_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+function getTotals() {
+  const fullTotal = TARANG_CONFIG.unitFullPrice * TARANG_CONFIG.qty;
+  const advanceTotal = TARANG_CONFIG.unitAdvancePrice * TARANG_CONFIG.qty;
+  const dueToday = TARANG_CONFIG.paymentMode === "split" ? advanceTotal : fullTotal;
+  const balanceLater = TARANG_CONFIG.paymentMode === "split" ? fullTotal - advanceTotal : 0;
+  return { fullTotal, advanceTotal, dueToday, balanceLater };
 }
 
-/* ---------- Initialize Config Bindings ---------- */
+function buildInquiryMessage(context = "general") {
+  const { fullTotal, dueToday, balanceLater } = getTotals();
+  const finishLine =
+    TARANG_CONFIG.selectedFinish === "Custom" && TARANG_CONFIG.customFinishNote
+      ? `Custom (${TARANG_CONFIG.customFinishNote})`
+      : TARANG_CONFIG.selectedFinish;
+
+  const lines =
+    context === "order"
+      ? [
+          "Hello Tarang Atelier Team,",
+          "",
+          "I would like to confirm my order inquiry:",
+          "",
+          `• Product: ${TARANG_CONFIG.productName}`,
+          `• Scale: ${TARANG_CONFIG.scaleLabel}`,
+          `• Wood Finish: ${finishLine}`,
+          `• Quantity: ${TARANG_CONFIG.qty}`,
+          `• Payment Mode: ${TARANG_CONFIG.paymentMode === "split" ? "50% Advance Split Reservation" : "Pay In Full (100%)"}`,
+          `• Payable Today: ${formatINR(dueToday)}`,
+          balanceLater > 0 ? `• Balance Prior to Dispatch: ${formatINR(balanceLater)}` : "",
+          `• Order Total (All Taxes Included): ${formatINR(fullTotal)}`,
+          `• Planned Surface: ${TARANG_CONFIG.selectedSurface}`,
+          `• Source / Referral: ${activeRef || "Direct / Ad Traffic"}`,
+          "",
+          "Please share the Razorpay payment link and dispatch timeline from Hyderabad.",
+          "",
+          "Thank you!",
+        ]
+      : [
+          "Hello Tarang Atelier Team,",
+          "",
+          `I'm interested in the ${TARANG_CONFIG.productName} (${TARANG_CONFIG.scaleLabel}, ${finishLine}, Qty: ${TARANG_CONFIG.qty}).`,
+          `Total: ${formatINR(fullTotal)} (All Taxes Included) · 50% Advance Option: ${formatINR(TARANG_CONFIG.unitAdvancePrice * TARANG_CONFIG.qty)}`,
+          activeRef ? `Referral Code: ${activeRef}` : "",
+          "",
+          "Could you help with a quick question before I reserve?",
+        ];
+
+  return lines.filter((line, idx, arr) => line !== null && !(line === "" && arr[idx - 1] === "")).join("\n");
+}
+
+function buildWhatsAppUrl(context = "general") {
+  return `https://wa.me/${TARANG_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildInquiryMessage(context)
+  )}`;
+}
+
+/* ---------- Initialize UI State & Listeners ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  // Show referral badge if visitor arrived via affiliate link
   const refPill = document.getElementById("refPill");
   if (refPill && activeRef) {
     refPill.textContent = `Partner referral detected: ${activeRef} (preserved for checkout & WhatsApp)`;
     refPill.classList.add("is-visible");
   }
 
-  // Set WhatsApp links
   const waFloat = document.getElementById("waFloat");
   const waBuyBtn = document.getElementById("waBuyBtn");
-  const refreshWaLinks = () => {
-    const url = buildWhatsAppUrl();
-    if (waFloat) waFloat.href = url;
-    if (waBuyBtn) waBuyBtn.href = url;
-  };
-  refreshWaLinks();
+  const modalWaBtn = document.getElementById("modalWaBtn");
+  const copyInquiryBtn = document.getElementById("copyInquiryBtn");
 
-  // Header scroll shadow + Mobile Sticky Buy Bar
+  const displayTotalPrice = document.getElementById("displayTotalPrice");
+  const qtyValue = document.getElementById("qtyValue");
+  const qtySummary = document.getElementById("qtySummary");
+  const reserveBtn = document.getElementById("reserveBtn");
+  const payFullBtn = document.getElementById("payFullBtn");
+  const stickySub = document.getElementById("stickySub");
+
+  const refreshWaLinks = () => {
+    const generalUrl = buildWhatsAppUrl("general");
+    const orderUrl = buildWhatsAppUrl("order");
+    if (waFloat) waFloat.href = generalUrl;
+    if (waBuyBtn) waBuyBtn.href = generalUrl;
+    if (modalWaBtn) modalWaBtn.href = orderUrl;
+  };
+
+  const refreshPricing = () => {
+    const { fullTotal, advanceTotal } = getTotals();
+    if (qtyValue) qtyValue.textContent = String(TARANG_CONFIG.qty);
+    if (displayTotalPrice) displayTotalPrice.textContent = formatINR(fullTotal);
+    if (reserveBtn) reserveBtn.textContent = `Reserve with 50% Advance · ${formatINR(advanceTotal)}`;
+    if (payFullBtn) payFullBtn.textContent = `Pay In Full • ${formatINR(fullTotal)}`;
+    if (qtySummary) {
+      const unitLabel = TARANG_CONFIG.qty === 1 ? "unit" : "units";
+      qtySummary.textContent = `${TARANG_CONFIG.qty} ${unitLabel} · ${formatINR(advanceTotal)} advance / ${formatINR(fullTotal)} total`;
+    }
+    if (stickySub) {
+      stickySub.textContent = `${formatINR(fullTotal)} · ${formatINR(advanceTotal)} Advance`;
+    }
+    refreshWaLinks();
+  };
+  refreshPricing();
+
+  // Header shadow + Mobile Sticky Buy Bar
   const header = document.getElementById("siteHeader");
   const stickyBar = document.getElementById("mobileStickyBar");
   const hero = document.getElementById("hero");
   const onScroll = () => {
     const y = window.scrollY;
-    if (header) header.classList.toggle("is-scrolled", y > 24);
+    header?.classList.toggle("is-scrolled", y > 24);
     if (stickyBar && hero) {
-      const show = y > hero.offsetHeight * 0.72;
-      stickyBar.classList.toggle("is-visible", show);
+      stickyBar.classList.toggle("is-visible", y > hero.offsetHeight * 0.68);
     }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -75,57 +152,170 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Finish Selector
+  // Wood Finish Selector (Walnut Dark | Custom)
   const finishLabel = document.getElementById("finishLabel");
+  const customInput = document.getElementById("customFinishInput");
   document.querySelectorAll("[data-finish]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-finish]").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       TARANG_CONFIG.selectedFinish = btn.dataset.finish;
       if (finishLabel) finishLabel.textContent = btn.dataset.finish;
+      if (customInput) {
+        customInput.style.display = btn.dataset.finish === "Custom" ? "block" : "none";
+      }
       refreshWaLinks();
     });
   });
+  customInput?.addEventListener("input", () => {
+    TARANG_CONFIG.customFinishNote = customInput.value.trim();
+    refreshWaLinks();
+  });
 
   // Quantity Stepper
-  const qtyDisplay = document.getElementById("qtyValue");
   document.getElementById("qtyMinus")?.addEventListener("click", () => {
     if (TARANG_CONFIG.qty > 1) {
       TARANG_CONFIG.qty -= 1;
-      qtyDisplay.textContent = String(TARANG_CONFIG.qty);
-      refreshWaLinks();
+      refreshPricing();
     }
   });
   document.getElementById("qtyPlus")?.addEventListener("click", () => {
     if (TARANG_CONFIG.qty < 10) {
       TARANG_CONFIG.qty += 1;
-      qtyDisplay.textContent = String(TARANG_CONFIG.qty);
-      refreshWaLinks();
+      refreshPricing();
     }
   });
 
-  // Checkout Preview Modal
+  // Checkout Preview Modal (50% Split or Full Pay)
   const modal = document.getElementById("checkoutModal");
-  const openModal = () => {
+  const openModal = (mode) => {
+    TARANG_CONFIG.paymentMode = mode;
+    const { dueToday, balanceLater } = getTotals();
+
     document.getElementById("mFinish").textContent = TARANG_CONFIG.selectedFinish;
+    const customRow = document.getElementById("mCustomRow");
+    if (customRow) {
+      const showCustom = TARANG_CONFIG.selectedFinish === "Custom" && TARANG_CONFIG.customFinishNote;
+      customRow.style.display = showCustom ? "flex" : "none";
+      if (showCustom) document.getElementById("mCustomNote").textContent = TARANG_CONFIG.customFinishNote;
+    }
     document.getElementById("mQty").textContent = String(TARANG_CONFIG.qty);
-    document.getElementById("mPrice").textContent = TARANG_CONFIG.priceLabel;
+    document.getElementById("mMode").textContent = mode === "split" ? "50% Advance Split" : "Pay In Full (100%)";
+    document.getElementById("mDueNow").textContent = formatINR(dueToday);
+    const balRow = document.getElementById("mBalanceRow");
+    if (balRow) {
+      balRow.style.display = mode === "split" ? "flex" : "none";
+      document.getElementById("mBalance").textContent = formatINR(balanceLater);
+    }
     document.getElementById("mRef").textContent = activeRef || "Direct / Ad Traffic";
+
+    refreshWaLinks();
     modal?.classList.add("is-open");
     modal?.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
   };
   const closeModal = () => {
     modal?.classList.remove("is-open");
     modal?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
   };
 
-  document.getElementById("buyNowBtn")?.addEventListener("click", openModal);
+  reserveBtn?.addEventListener("click", () => openModal("split"));
+  payFullBtn?.addEventListener("click", () => openModal("full"));
   document.getElementById("modalClose")?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+
+  // Copy Inquiry Message Fallback
+  copyInquiryBtn?.addEventListener("click", async () => {
+    const text = buildInquiryMessage("order");
+    try {
+      await navigator.clipboard.writeText(text);
+      const prev = copyInquiryBtn.textContent;
+      copyInquiryBtn.textContent = "Copied! Paste in WhatsApp";
+      setTimeout(() => { copyInquiryBtn.textContent = prev; }, 2200);
+    } catch {
+      window.prompt("Copy your inquiry message:", text);
+    }
+  });
+
+  // Soft White Halo Light Switcher (Official single-color white halo)
+  const kineticBand = document.getElementById("motion");
+  const haloThemes = {
+    soft: {
+      ring: "radial-gradient(circle, rgba(255,252,245,0.58) 0%, rgba(237,229,217,0.12) 72%, rgba(255,252,246,0.82) 100%)",
+      shadow: "rgba(255, 252, 244, 0.34)",
+      halo: "rgba(255, 250, 240, 0.14)",
+      label: "Soft White",
+    },
+    bright: {
+      ring: "radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(248,244,238,0.28) 72%, rgba(255,255,255,0.98) 100%)",
+      shadow: "rgba(255, 255, 255, 0.56)",
+      halo: "rgba(255, 253, 248, 0.24)",
+      label: "Bright White",
+    },
+    off: {
+      ring: "linear-gradient(145deg, #4b3830, #2a1e1a)",
+      shadow: "rgba(0, 0, 0, 0.0)",
+      halo: "rgba(0, 0, 0, 0.0)",
+      label: "Halo Off",
+    },
+  };
+  document.querySelectorAll("[data-halo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-halo]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const theme = haloThemes[btn.dataset.halo];
+      if (kineticBand && theme) {
+        kineticBand.style.setProperty("--led-ring", theme.ring);
+        kineticBand.style.setProperty("--led-shadow", theme.shadow);
+        kineticBand.style.setProperty("--led-halo", theme.halo);
+        TARANG_CONFIG.selectedHalo = theme.label;
+      }
+    });
+  });
+
+  // Day / Night Ambience Toggle
+  const ambToggle = document.getElementById("ambienceToggle");
+  const ambIcon = document.getElementById("ambienceIcon");
+  const ambText = document.getElementById("ambienceText");
+  ambToggle?.addEventListener("click", () => {
+    const isDay = kineticBand?.classList.toggle("is-day");
+    ambToggle.setAttribute("aria-pressed", String(!isDay));
+    if (ambIcon) ambIcon.textContent = isDay ? "☀️" : "🌙";
+    if (ambText) ambText.textContent = isDay ? "Daylight" : "Evening";
+  });
+
+  // 30 cm (1 Foot) Tabletop Footprint Visualizer
+  const deskStage = document.getElementById("deskStage");
+  const fpNote = document.getElementById("fpNote");
+  const surfaceInfo = {
+    reception: {
+      label: "Reception Desk (150×60 cm)",
+      note: 'Proportional footprint on a <strong>150 × 60 cm reception desk</strong>: occupies just 20% of width—ample room for visitor register & monitor.',
+    },
+    desktop: {
+      label: "Executive Desk (120×60 cm)",
+      note: 'Proportional footprint on a <strong>120 × 60 cm executive desk</strong>: sits neatly beside a 15" laptop for desktop focus.',
+    },
+    console: {
+      label: "Entry Console (90×40 cm)",
+      note: 'Proportional footprint on a <strong>90 × 40 cm entry console</strong>: compact 30 cm drum centerpiece with comfortable margin.',
+    },
+  };
+  document.querySelectorAll("[data-surface]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-surface]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const key = btn.dataset.surface;
+      if (deskStage) deskStage.dataset.surface = key;
+      if (surfaceInfo[key]) {
+        TARANG_CONFIG.selectedSurface = surfaceInfo[key].label;
+        if (fpNote) fpNote.innerHTML = surfaceInfo[key].note;
+        refreshWaLinks();
+      }
+    });
   });
 
   // FAQ Accordion
@@ -146,6 +336,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Footer Policy Drawer Modals
+  const policyModal = document.getElementById("policyModal");
+  const policyTitle = document.getElementById("policyTitle");
+  const policyBody = document.getElementById("policyBody");
+  const policyData = {
+    privacy: {
+      title: "Privacy Policy",
+      body: `<p>Operated by <strong>Sreevia AI Technologies Private Limited</strong>. Customer contact and order details are used solely to fulfill your Tarang order, shipping updates, and warranty support.</p><p>In this preview, uploaded images for the <strong>Photo-to-Sand tester stay 100% inside your browser</strong> and are never uploaded or stored.</p>`,
+    },
+    terms: {
+      title: "Terms & Conditions",
+      body: `<p>Prices listed are <strong>all taxes included (₹15,000 full price)</strong>. For 50% split reservations, <strong>₹7,500</strong> reserves your place in the Hyderabad atelier queue and the remaining <strong>₹7,500</strong> is settled prior to dispatch.</p><p>Each natural wood piece carries distinct organic timber grain variations.</p>`,
+    },
+    shipping: {
+      title: "Shipping Policy",
+      body: `<p><strong>Domestic (India):</strong> Free Crated White-Glove Shipping across India in <strong>5–7 business days</strong> with safe freight handling and live tracking.</p><p><strong>International:</strong> Insured express shipping in <strong>10–14 business days</strong>.</p>`,
+    },
+    returns: {
+      title: "Return & Refund Policy",
+      body: `<p><strong>Return Window:</strong> <strong>24 hours</strong> from delivery, provided the product is <strong>unused and in its original packaging</strong>.</p><p>For transit damage or cancellation assistance before dispatch, reach our Hyderabad atelier on WhatsApp at <strong>+91 81215 14692</strong>.</p>`,
+    },
+    warranty: {
+      title: "1-Year Atelier Warranty",
+      body: `<p>Every Tarang Basic Reception Table includes a <strong>1-Year Full Atelier Warranty</strong> covering motors, drive mechanism, and electronics.</p><p>Support: +91 81215 14692 · info@sreeviaai.com · Hyderabad, India.</p>`,
+    },
+  };
+  const closePolicy = () => {
+    policyModal?.classList.remove("is-open");
+    policyModal?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  document.querySelectorAll("[data-policy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = policyData[btn.dataset.policy];
+      if (!p) return;
+      if (policyTitle) policyTitle.textContent = p.title;
+      if (policyBody) policyBody.innerHTML = p.body;
+      policyModal?.classList.add("is-open");
+      policyModal?.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  document.getElementById("policyClose")?.addEventListener("click", closePolicy);
+  document.getElementById("policyDone")?.addEventListener("click", closePolicy);
+  policyModal?.addEventListener("click", (e) => { if (e.target === policyModal) closePolicy(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeModal(); closePolicy(); }
+  });
+
+  // Hero video fallback
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo) {
+    const hideVideo = () => { heroVideo.style.display = "none"; };
+    heroVideo.querySelector("source")?.addEventListener("error", hideVideo);
+    heroVideo.addEventListener("error", hideVideo);
+  }
+
   // Scroll Reveal Observer
   const io = new IntersectionObserver(
     (entries) => {
@@ -160,122 +407,12 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Hero Video fallback: hide <video> cleanly if hero-loop.mp4 is not present yet
-  const heroVideo = document.getElementById("heroVideo");
-  if (heroVideo) {
-    const hideVideo = () => { heroVideo.style.display = "none"; };
-    heroVideo.querySelector("source")?.addEventListener("error", hideVideo);
-    heroVideo.addEventListener("error", hideVideo);
-  }
-
-  // Ambient LED Ring Color Switcher + Day / Night Ambience Toggle
-  const kineticBand = document.getElementById("motion");
-  const ledThemes = {
-    amber: {
-      ring: "radial-gradient(circle, rgba(255,226,178,0.65) 0%, rgba(237,229,217,0.16) 72%, rgba(255,218,162,0.92) 100%)",
-      shadow: "rgba(255, 208, 138, 0.45)",
-      halo: "rgba(255, 212, 148, 0.22)",
-    },
-    white: {
-      ring: "radial-gradient(circle, rgba(255,253,249,0.72) 0%, rgba(237,229,217,0.18) 72%, rgba(255,255,255,0.95) 100%)",
-      shadow: "rgba(248, 245, 240, 0.44)",
-      halo: "rgba(248, 245, 240, 0.16)",
-    },
-    teal: {
-      ring: "radial-gradient(circle, rgba(164,236,230,0.68) 0%, rgba(237,229,217,0.14) 72%, rgba(126,222,216,0.92) 100%)",
-      shadow: "rgba(116, 216, 210, 0.46)",
-      halo: "rgba(116, 216, 210, 0.20)",
-    },
-  };
-  document.querySelectorAll("[data-led]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-led]").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      const theme = ledThemes[btn.dataset.led];
-      if (kineticBand && theme) {
-        kineticBand.style.setProperty("--led-ring", theme.ring);
-        kineticBand.style.setProperty("--led-shadow", theme.shadow);
-        kineticBand.style.setProperty("--led-halo", theme.halo);
-      }
-    });
-  });
-
-  const ambToggle = document.getElementById("ambienceToggle");
-  const ambIcon = document.getElementById("ambienceIcon");
-  const ambText = document.getElementById("ambienceText");
-  ambToggle?.addEventListener("click", () => {
-    const isDay = kineticBand?.classList.toggle("is-day");
-    ambToggle.setAttribute("aria-pressed", String(!isDay));
-    if (ambIcon) ambIcon.textContent = isDay ? "☀️" : "🌙";
-    if (ambText) ambText.textContent = isDay ? "Daylight Gallery" : "Evening Glow";
-  });
-
-  // "Will It Fit My Reception?" Dimension Visualizer
-  const fpStage = document.getElementById("floorplanStage");
-  const fpNote = document.getElementById("fpNote");
-  const fpNotes = {
-    "2seat": "Ideal for compact clinic or studio lobbies (~45–60 cm clearance around table). Illustrative ratio until final L × W × H is confirmed.",
-    "4seat": "Balanced centerpiece between facing 2-seater sofas for corporate waiting rooms. Illustrative ratio until final L × W × H is confirmed.",
-    hotel: "Anchor piece surrounded by club chairs in boutique hotel foyers & executive lounges. Illustrative ratio until final L × W × H is confirmed.",
-  };
-  document.querySelectorAll("[data-room]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-room]").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      const layout = btn.dataset.room;
-      if (fpStage) fpStage.dataset.layout = layout;
-      if (fpNote && fpNotes[layout]) fpNote.textContent = fpNotes[layout];
-    });
-  });
-
-  // Footer Policy Drawer Modals
-  const policyModal = document.getElementById("policyModal");
-  const policyTitle = document.getElementById("policyTitle");
-  const policyBody = document.getElementById("policyBody");
-  const policyData = {
-    shipping: {
-      title: "Shipping & Delivery",
-      body: `<p>Every Tarang Basic Reception Table ships from Hyderabad with <strong>white-glove handling</strong> across India.</p><p>Final dispatch timeline, wooden crate protection details, and delivery fee inclusions will be confirmed directly before checkout.</p>`,
-    },
-    warranty: {
-      title: "1-Year Warranty",
-      body: `<p>Backed by a <strong>1-year standard manufacturer warranty</strong> covering precision micro-stepping motors, control electronics, and workmanship defects.</p><p>Support line: +91 81215 14692 (Mon–Sat, 09:00–18:00 IST) · info@sreeviaai.com.</p>`,
-    },
-    returns: {
-      title: "Returns & Cancellation",
-      body: `<p>Because each kinetic table is inspected and calibrated before white-glove dispatch, cancellations and return windows follow SreeVia AI / Tarang's official policy.</p><p>Reach out on WhatsApp for damaged-in-transit replacements or pre-dispatch cancellations.</p>`,
-    },
-    privacy: {
-      title: "Privacy Policy",
-      body: `<p>On this static preview, uploaded images for the <strong>Photo-to-Sand tester stay 100% inside your browser</strong> and are never transmitted or stored.</p><p>When live on Shopify India, orders and payments are processed securely by Shopify &amp; Razorpay under Tarang's privacy policy.</p>`,
-    },
-  };
-  const closePolicy = () => {
-    policyModal?.classList.remove("is-open");
-    policyModal?.setAttribute("aria-hidden", "true");
-  };
-  document.querySelectorAll("[data-policy]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const p = policyData[btn.dataset.policy];
-      if (!p) return;
-      if (policyTitle) policyTitle.textContent = p.title;
-      if (policyBody) policyBody.innerHTML = p.body;
-      policyModal?.classList.add("is-open");
-      policyModal?.setAttribute("aria-hidden", "false");
-    });
-  });
-  document.getElementById("policyClose")?.addEventListener("click", closePolicy);
-  document.getElementById("policyDone")?.addEventListener("click", closePolicy);
-  policyModal?.addEventListener("click", (e) => { if (e.target === policyModal) closePolicy(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePolicy(); });
-
-  // Start Live Kinetic Sand Canvas
+  // Start Live Kinetic Sand Canvas + Photo-to-Sand Tester
   initSandCanvas();
 });
 
 /* ==========================================================================
    Live Kinetic Sand Art Canvas + Real-Time Photo-to-Sand Spiral Engine
-   Modes: "lotus" | "ripples" | "spiral" | "photo"
    ========================================================================== */
 function initSandCanvas() {
   const canvas = document.getElementById("sandCanvas");
@@ -296,8 +433,6 @@ function initSandCanvas() {
   let paused = false;
   let t = Math.PI * 10;
 
-  // Photo-to-Sand state (100% client-side)
-  let sourceImage = null;
   let luminanceGrid = null;
   const gridSize = 220;
   let photoContrast = 1.3;
@@ -331,18 +466,13 @@ function initSandCanvas() {
     off.width = gridSize;
     off.height = gridSize;
     const octx = off.getContext("2d");
-
-    // Clean warm-white fill (keeps transparent logos like Tarang logo crisp)
     octx.fillStyle = "#ffffff";
     octx.fillRect(0, 0, gridSize, gridSize);
 
-    // Cover-crop (or contain for transparent logos) centered inside circle
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
     const isLogo = img.dataset?.fit === "contain";
-    const scale = isLogo
-      ? (gridSize * 0.68) / Math.max(iw, ih)
-      : Math.max(gridSize / iw, gridSize / ih);
+    const scale = isLogo ? (gridSize * 0.68) / Math.max(iw, ih) : Math.max(gridSize / iw, gridSize / ih);
     const dw = iw * scale;
     const dh = ih * scale;
     octx.drawImage(img, (gridSize - dw) / 2, (gridSize - dh) / 2, dw, dh);
@@ -350,11 +480,7 @@ function initSandCanvas() {
     const pixels = octx.getImageData(0, 0, gridSize, gridSize).data;
     const grid = new Float32Array(gridSize * gridSize);
     for (let i = 0; i < grid.length; i++) {
-      const r = pixels[i * 4];
-      const g = pixels[i * 4 + 1];
-      const b = pixels[i * 4 + 2];
-      // Perceived luminance normalized 0 (dark) -> 1 (bright)
-      grid[i] = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      grid[i] = (0.299 * pixels[i * 4] + 0.587 * pixels[i * 4 + 1] + 0.114 * pixels[i * 4 + 2]) / 255;
     }
     return grid;
   }
@@ -364,37 +490,29 @@ function initSandCanvas() {
     const turns = 42;
     const totalPts = 6200;
     const pts = [];
-
     for (let i = 0; i < totalPts; i++) {
       const frac = i / (totalPts - 1);
       const theta = frac * turns * Math.PI * 2;
       const baseR = 6 + frac * (maxR - 8);
       const nx = Math.cos(theta);
       const ny = Math.sin(theta);
-
-      // Sample image luminance at current spiral coordinate
-      const sx = Math.min(gridSize - 1, Math.max(0, Math.round(((baseR * nx) / maxR * 0.5 + 0.5) * (gridSize - 1))));
-      const sy = Math.min(gridSize - 1, Math.max(0, Math.round(((baseR * ny) / maxR * 0.5 + 0.5) * (gridSize - 1))));
+      const sx = Math.min(gridSize - 1, Math.max(0, Math.round((((baseR * nx) / maxR) * 0.5 + 0.5) * (gridSize - 1))));
+      const sy = Math.min(gridSize - 1, Math.max(0, Math.round((((baseR * ny) / maxR) * 0.5 + 0.5) * (gridSize - 1))));
       let lum = luminanceGrid[sy * gridSize + sx];
       if (invertPhoto) lum = 1 - lum;
-
-      // Apply contrast around midtone
       const contrasted = Math.min(1, Math.max(0, (lum - 0.5) * photoContrast + 0.5));
-      // Darkness drives sand wiggle amplitude (simulates dense engraved grooves)
       const darkness = 1 - contrasted;
       const wiggle = Math.sin(i * 0.85) * darkness * grooveDepth;
       const r = Math.min(maxR, Math.max(3, baseR + wiggle));
-      pts.push([cx + nx * r, cy + ny * r, darkness]);
+      pts.push([cx + nx * r, cy + ny * r]);
     }
     spiralPoints = pts;
   }
 
   function activatePhoto(img, label) {
-    sourceImage = img;
     luminanceGrid = extractLuminance(img);
     buildPhotoSpiral();
     mode = "photo";
-    // Start mostly drawn so user sees instant result, then finishes drawing smoothly
     photoDrawIdx = Math.floor(spiralPoints.length * 0.82);
 
     document.querySelectorAll("[data-pattern]").forEach((b) => b.classList.remove("is-active"));
@@ -430,22 +548,12 @@ function initSandCanvas() {
       return;
     }
     const reader = new FileReader();
-    reader.onload = (ev) => {
-      loadImageFromSrc(
-        ev.target.result,
-        "cover",
-        `Previewing "${file.name}" as a continuous single-line sand spiral.`
-      );
-    };
+    reader.onload = (ev) => loadImageFromSrc(ev.target.result, "cover", `Previewing "${file.name}" as a single-line sand spiral.`);
     reader.readAsDataURL(file);
   });
 
   sampleLogoBtn?.addEventListener("click", () => {
-    loadImageFromSrc(
-      "assets/logo.png",
-      "contain",
-      "Previewing the official Tarang monogram etched in kinetic sand."
-    );
+    loadImageFromSrc("assets/logo.png", "contain", "Previewing the official Tarang monogram etched in kinetic sand.");
   });
 
   contrastRange?.addEventListener("input", () => {
@@ -456,9 +564,7 @@ function initSandCanvas() {
 
   depthRange?.addEventListener("input", () => {
     grooveDepth = parseFloat(depthRange.value);
-    if (depthVal) {
-      depthVal.textContent = grooveDepth < 3.5 ? "Fine" : grooveDepth > 5.5 ? "Deep" : "Medium";
-    }
+    if (depthVal) depthVal.textContent = grooveDepth < 3.5 ? "Fine" : grooveDepth > 5.5 ? "Deep" : "Medium";
     buildPhotoSpiral();
   });
 
@@ -518,8 +624,6 @@ function initSandCanvas() {
 
     if (mode === "photo" && spiralPoints.length > 1) {
       const limit = Math.min(spiralPoints.length - 1, Math.floor(photoDrawIdx));
-
-      // Draw continuous groove shadow path
       ctx.beginPath();
       for (let i = 0; i <= limit; i++) {
         const [x, y] = spiralPoints[i];
@@ -530,7 +634,6 @@ function initSandCanvas() {
       ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      // Subtle ridge highlight for realistic sculpted sand depth
       ctx.beginPath();
       for (let i = 0; i <= limit; i++) {
         const [x, y] = spiralPoints[i];
@@ -546,9 +649,7 @@ function initSandCanvas() {
 
       if (!paused) {
         photoDrawIdx += 12;
-        if (photoDrawIdx > spiralPoints.length + 180) {
-          photoDrawIdx = 120; // loop smoothly
-        }
+        if (photoDrawIdx > spiralPoints.length + 180) photoDrawIdx = 120;
       }
     } else {
       const maxTheta = Math.PI * 26;
@@ -579,7 +680,6 @@ function initSandCanvas() {
 
       const [bx, by] = pointAt(progress);
       drawSphere(bx, by);
-
       if (!paused) t += 0.085;
     }
 
@@ -596,9 +696,7 @@ function initSandCanvas() {
       if (downloadSandBtn) downloadSandBtn.style.display = "none";
       const beforeWrap = document.getElementById("beforeThumbWrap");
       if (beforeWrap) beforeWrap.style.display = "none";
-      if (photoStatus) {
-        photoStatus.textContent = "Runs 100% locally in your browser — your photo never leaves your device.";
-      }
+      if (photoStatus) photoStatus.textContent = "Runs 100% locally in your browser — your photo never leaves your device.";
     });
   });
 
