@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tarang Basic Reception Table | Art on Motion</title>
+    <meta
+      name="description"
+      content="Discover the Tarang Basic Reception Table — a gallery-grade kinetic sand art table handcrafted in India. Whisper-quiet motors, continuous meditative patterns, white-glove delivery, and 1-year warranty."
+    />
+    <meta property="og:title" content="Tarang Basic Reception Table | Art on Motion" />
+    <meta
+      property="og:description"
+      content="Precision-engineered kinetic sand art for corporate receptions, boutique hotels, clinics, and studios. Made in India."
+    />
+    <meta property="og:image" content="assets/header-1.jpeg" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+
+    <!-- Editorial Serif + Clean Geometric Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Minimal Announcement Bar -->
+    <div class="announcement">
+      <span>Handcrafted in Hyderabad</span>
+      <span class="dot">•</span>
+      <span>White-Glove Pan-India Delivery</span>
+      <span class="hide-sm"><span class="dot">•</span>1-Year Warranty</span>
+    </div>
+
+    <!-- Minimal Single-Product Conversion Header (No catalog clutter) -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <nav class="header-left" aria-label="Primary">
+          <a class="header-link" href="#motion">Motion</a>
+          <a class="header-link" href="#spaces">Spaces</a>
+          <a class="header-link" href="#specs">Specs</a>
+        </nav>
+
+        <a class="brand-mark" href="#hero" aria-label="Tarang Home">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img
+              src="assets/logo.png"
+              alt="Tarang logo"
+              width="28"
+              height="28"
+              style="width:28px;height:28px;object-fit:contain;"
+            />
+            <span class="brand-mark__word" style="padding-left:0;">TARANG</span>
+          </div>
+          <span class="brand-mark__sub">art on motion</span>
+        </a>
+
+        <div class="header-right">
+          <a href="#order" class="btn btn--primary header-cta">Order Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO SECTION -->
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Single-Product Edition</span>
+            <h1 class="serif-title hero-title">
+              Calm in <span class="serif-italic">continuous</span> motion.
+            </h1>
+            <div class="hero-product-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Tarang Basic Reception Table · In Stock</span>
+            </div>
+            <p class="hero-subtitle">
+              A gallery-grade kinetic sand art centerpiece handcrafted in solid wood and tempered glass.
+              Beneath the sand, a whisper-quiet precision motor guides a steel sphere to draw endless,
+              meditative geometry — turning every waiting room into a sanctuary.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#order" class="btn btn--primary">Order Now</a>
+              <a href="#motion" class="btn btn--outline">Watch It Draw</a>
+            </div>
+
+            <div class="hero-trust">
+              <div class="trust-stat">
+                <strong>1,000+</strong>
+                <span>Sand Patterns*</span>
+              </div>
+              <div class="trust-stat">
+                <strong>1 Year</strong>
+                <span>Full Warranty</span>
+              </div>
+              <div class="trust-stat">
+                <strong>Made in IN</strong>
+                <span>White-Glove Ship</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-floating-card" aria-hidden="true">
+              <div class="mini-orbit"></div>
+              <div>
+                <strong>Whisper-Quiet Motion</strong>
+                <span>Micro-stepping robotics</span>
+              </div>
+            </div>
+            <div class="hero-frame">
+              <video
+                id="heroVideo"
+                class="hero-video tarang-photo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/header-1.jpeg"
+                aria-label="Tarang Basic Reception Table placed in a warm, sunlit reception lobby"
+              >
+                <!-- Drop your compressed 10-15s MP4 (< 8 MB) at assets/hero-loop.mp4 to activate live video -->
+                <source src="assets/hero-loop.mp4" type="video/mp4" />
+              </video>
+              <img
+                id="heroFallbackImg"
+                src="assets/header-1.jpeg"
+                alt="Tarang Basic Reception Table placed in a warm, sunlit reception lobby"
+                class="tarang-photo hero-fallback-img"
+              />
+              <div class="hero-caption-chip">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Tarang Basic Reception Table</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE KINETIC SAND CANVAS (Woody Brown Gallery Band) -->
+      <section class="kinetic-band" id="motion">
+        <div class="container kinetic-grid">
+          <div class="kinetic-stage reveal">
+            <div class="sand-bezel" aria-label="Interactive simulation of the Tarang kinetic sand pattern">
+              <div class="sand-ring-glow">
+                <canvas id="sandCanvas" width="460" height="460"></canvas>
+              </div>
+            </div>
+            <div class="pattern-controls" role="group" aria-label="Select kinetic pattern">
+              <button class="pattern-btn is-active" type="button" data-pattern="lotus">Sacred Lotus</button>
+              <button class="pattern-btn" type="button" data-pattern="ripples">Ripples</button>
+              <button class="pattern-btn" type="button" data-pattern="spiral">Spiral Drift</button>
+              <button class="pattern-btn" type="button" id="pauseToggle">Pause</button>
+            </div>
+
+            <!-- Ambience & Ambient LED Ring Switcher -->
+            <div class="ambience-bar" role="group" aria-label="Lighting ambience and LED ring color">
+              <div class="led-group">
+                <span class="mini-label">LED Ring</span>
+                <button class="led-swatch is-active" type="button" data-led="amber" title="Warm Amber" aria-label="Warm Amber LED"></button>
+                <button class="led-swatch" type="button" data-led="white" title="Gallery White" aria-label="Gallery White LED"></button>
+                <button class="led-swatch" type="button" data-led="teal" title="Soft Teal" aria-label="Soft Teal LED"></button>
+              </div>
+              <div class="divider-v" aria-hidden="true"></div>
+              <button class="pattern-btn ambience-toggle" type="button" id="ambienceToggle" aria-pressed="true">
+                <span id="ambienceIcon">🌙</span> <span id="ambienceText">Evening Glow</span>
+              </button>
+            </div>
+
+            <!-- Photo-to-Sand Live Preview Tester -->
+            <div class="photo-tester" id="photoTester">
+              <div class="photo-tester__top">
+                <div class="photo-tester__head">
+                  <strong>Try Photo-to-Sand Preview</strong>
+                  <span>See how Tarang draws your photo or logo</span>
+                </div>
+                <div class="before-thumb-wrap" id="beforeThumbWrap" style="display:none;">
+                  <img id="beforeThumbImg" src="assets/logo.png" alt="Original uploaded image thumbnail" />
+                  <span>Original</span>
+                </div>
+              </div>
+              <div class="photo-tester__actions">
+                <label class="pattern-btn pattern-btn--upload" for="photoUpload">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  Upload Photo
+                </label>
+                <input type="file" id="photoUpload" accept="image/*" hidden />
+                <button class="pattern-btn" type="button" id="sampleLogoBtn">Try Tarang Logo</button>
+                <button class="pattern-btn" type="button" id="downloadSandBtn" style="display:none;">Save Preview</button>
+              </div>
+              <div class="photo-tester__sliders" id="photoSliders" style="display:none;">
+                <label class="sand-slider">
+                  <span>Contrast <b id="contrastVal">1.3×</b></span>
+                  <input type="range" id="contrastRange" min="0.6" max="2.4" step="0.1" value="1.3" />
+                </label>
+                <label class="sand-slider">
+                  <span>Groove Depth <b id="depthVal">Medium</b></span>
+                  <input type="range" id="depthRange" min="2" max="7" step="0.5" value="4.5" />
+                </label>
+                <button class="pattern-btn" type="button" id="invertPhotoBtn">Invert</button>
+              </div>
+              <p class="photo-tester__note" id="photoStatus">
+                Runs 100% locally in your browser — your photo never leaves your device.
+              </p>
+            </div>
+          </div>
+
+          <div class="kinetic-copy reveal">
+            <span class="eyebrow eyebrow--light">Interactive Motion Preview</span>
+            <h2 class="serif-title serif-title--light kinetic-title">
+              Every minute draws a <span class="serif-italic">living</span> sculpture.
+            </h2>
+            <p class="kinetic-desc">
+              Try switching patterns above to preview how Tarang’s hidden magnetic carriage silently
+              glides beneath fine silica sand. Built for long, continuous hours in receptions, lounges,
+              and executive lobbies — zero distractions, zero jarring screens.
+            </p>
+
+            <div class="kinetic-highlights">
+              <div class="k-card">
+                <strong>Quiet Precision</strong>
+                <span>Micro-stepping dual-axis robotics engineered to blend into quiet clinic and office lobbies.</span>
+              </div>
+              <div class="k-card">
+                <strong>Continuous Calm</strong>
+                <span>Ever-evolving sacred geometry that lowers visitor anxiety while waiting.</span>
+              </div>
+              <div class="k-card">
+                <strong>Photo-to-Sand*</strong>
+                <span>Optional custom logos, portraits, or engraving for signature corporate branding.</span>
+              </div>
+              <div class="k-card">
+                <strong>Ambient LED Glow*</strong>
+                <span>Soft perimeter illumination that reveals every sculpted ridge day and night.</span>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <a href="#order" class="btn btn--light">Reserve Your Table</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SPACES / REAL TARANG PHOTOGRAPHY -->
+      <section class="section" id="spaces">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Where Tarang Belongs</span>
+            <h2 class="serif-title section-title">
+              Designed for spaces where <span class="serif-italic">first impressions</span> matter.
+            </h2>
+            <p class="section-sub">
+              Authentic photography from Tarang’s design collection showing how warm solid wood and
+              living kinetic sand elevate calm, luxury interiors across India.
+            </p>
+          </div>
+
+          <div class="spaces-grid">
+            <article class="space-card reveal">
+              <div class="space-card__media">
+                <img
+                  src="assets/use-case/1.jpeg"
+                  alt="Tarang kinetic sand art table in a modern corporate office reception"
+                  class="tarang-photo"
+                  loading="lazy"
+                />
+              </div>
+              <div class="space-card__body">
+                <h3>Corporate Receptions</h3>
+                <p>Welcome clients and leadership into a calm, architectural lobby that sparks quiet conversation.</p>
+              </div>
+            </article>
+
+            <article class="space-card reveal">
+              <div class="space-card__media">
+                <img
+                  src="assets/use-case/2.jpeg"
+                  alt="Tarang kinetic sand art table in a serene luxury living room and studio"
+                  class="tarang-photo"
+                  loading="lazy"
+                />
+              </div>
+              <div class="space-card__body">
+                <h3>Studios & Private Homes</h3>
+                <p>An heirloom focal piece for architects, wellness founders, and design-conscious living spaces.</p>
+              </div>
+            </article>
+
+            <article class="space-card reveal">
+              <div class="space-card__media">
+                <img
+                  src="assets/use-case/3.jpeg"
+                  alt="Tarang kinetic sand art table in a boutique hotel lobby"
+                  class="tarang-photo"
+                  loading="lazy"
+                />
+              </div>
+              <div class="space-card__body">
+                <h3>Boutique Hotels & Clinics</h3>
+                <p>Transform waiting moments into mindful calm — ideal for hospitality, dental & wellness suites.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPANION APP & CRAFT CONTROL -->
+      <section class="section section--alt">
+        <div class="container app-showcase">
+          <div class="app-phones reveal">
+            <div class="app-phone-card">
+              <img
+                src="assets/app-img/1.jpeg"
+                alt="Tarang companion app pattern library"
+                class="tarang-photo"
+                loading="lazy"
+              />
+            </div>
+            <div class="app-phone-card">
+              <img
+                src="assets/app-img/2.jpeg"
+                alt="Tarang companion app playback and ambient control"
+                class="tarang-photo"
+                loading="lazy"
+              />
+            </div>
+            <div class="app-phone-card">
+              <img
+                src="assets/app-img/3.jpeg"
+                alt="Tarang companion app device settings"
+                class="tarang-photo"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Effortless Control</span>
+            <h2 class="serif-title section-title" style="margin-top:12px;">
+              Curated calm from the <span class="serif-italic">palm of your hand</span>.
+            </h2>
+            <p class="section-sub" style="margin-top:12px;">
+              Manage playlists, drawing speed, and schedule quietly from Tarang’s companion mobile app
+              over Wi-Fi — once set, your reception table runs automatically every morning.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-row">
+                <span class="feature-num">01</span>
+                <div>
+                  <h4>Plug-and-Play Setup</h4>
+                  <p>Level the feet, plug into a standard power socket, and start watching patterns in minutes.</p>
+                </div>
+              </div>
+              <div class="feature-row">
+                <span class="feature-num">02</span>
+                <div>
+                  <h4>Handcrafted Solid Wood & Glass</h4>
+                  <p>Gallery-grade frame finished to complement warm beige, stone, walnut, and executive interiors.</p>
+                </div>
+              </div>
+              <div class="feature-row">
+                <span class="feature-num">03</span>
+                <div>
+                  <h4>Built for Daily Commercial Use</h4>
+                  <p>Engineered in Hyderabad with custom micro-controller firmware and dedicated after-sales support.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SPECIFICATIONS & 3-STEP SETUP -->
+      <section class="section" id="specs">
+        <div class="container">
+          <div class="specs-wrap">
+            <div class="reveal">
+              <span class="eyebrow">Specifications</span>
+              <h2 class="serif-title section-title" style="margin-top:12px;">
+                Built with <span class="serif-italic">engineering</span> rigor.
+              </h2>
+              <p class="section-sub" style="margin-top:14px;">
+                Every Tarang Basic Reception Table is assembled, calibrated, and tested in Hyderabad
+                before white-glove dispatch. Items tagged below are ready to swap with final client sheet values.
+              </p>
+            </div>
+
+            <dl class="specs-table reveal">
+              <div class="spec-row">
+                <dt>Product Model</dt>
+                <dd>Tarang Basic Reception Table</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Mechanism</dt>
+                <dd>Precision dual-axis micro-stepping motors & silent magnetic drive</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Craft & Origin</dt>
+                <dd>Handcrafted solid wood & tempered glass · Made in India (Hyderabad)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Delivery</dt>
+                <dd>White-glove pan-India delivery</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Warranty</dt>
+                <dd>1-year standard manufacturer warranty</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Dimensions & Weight</dt>
+                <dd><span class="spec-pending">Confirm Final L × W × H &amp; kg</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Power &amp; Noise (dB)</dt>
+                <dd><span class="spec-pending">Confirm Adapter Wattage &amp; dB Rating</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>LED / Engraving</dt>
+                <dd><span class="spec-pending">Confirm Basic Tier Inclusions</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card reveal">
+              <div class="step-card__num">01</div>
+              <h3>Unbox &amp; Level</h3>
+              <p>Position the table in your reception or foyer and adjust the built-in leveling feet for crisp, uniform sand flow.</p>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-card__num">02</div>
+              <h3>Power On &amp; Pair</h3>
+              <p>Connect the supplied power adapter and pair effortlessly with your preferred pattern playlist.</p>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-card__num">03</div>
+              <h3>Continuous Calm</h3>
+              <p>Watch the steel sphere silently trace meditative, ever-changing patterns throughout your workday.</p>
+            </article>
+          </div>
+
+          <!-- "Will It Fit My Reception?" Dimension Visualizer -->
+          <div class="fit-visualizer reveal" id="fitVisualizer">
+            <div class="fit-vis__head">
+              <div>
+                <span class="eyebrow">Space Planner</span>
+                <h3 class="serif-title" style="font-size:clamp(26px,3vw,36px);margin-top:8px;">
+                  Will it fit my <span class="serif-italic">reception</span>?
+                </h3>
+              </div>
+              <div class="fit-tabs" role="tablist" aria-label="Choose room layout">
+                <button type="button" class="variant-pill is-active" data-room="2seat">2-Seater Lobby</button>
+                <button type="button" class="variant-pill" data-room="4seat">4-Seater Waiting</button>
+                <button type="button" class="variant-pill" data-room="hotel">Hotel Foyer</button>
+              </div>
+            </div>
+
+            <div class="floorplan-stage" id="floorplanStage" data-layout="2seat">
+              <div class="fp-sofa fp-sofa--top" aria-hidden="true"><span>Sofa / Seating</span></div>
+              <div class="fp-center">
+                <div class="fp-table">
+                  <div class="fp-sand-ring"></div>
+                  <strong>Tarang Table</strong>
+                </div>
+              </div>
+              <div class="fp-sofa fp-sofa--bottom" aria-hidden="true"><span>Guest Seating</span></div>
+              <div class="fp-sofa fp-sofa--left" aria-hidden="true"><span>Side Chair</span></div>
+              <div class="fp-sofa fp-sofa--right" aria-hidden="true"><span>Side Chair</span></div>
+              <div class="fp-scale-tag" id="fpNote">
+                Recommended clearance: ~45–60 cm walking aisle around table · Illustrative layout until final L × W × H is confirmed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL PROOF & TRUST STRIP -->
+      <section class="section proof-band" id="reviews">
+        <div class="container">
+          <div class="section-head reveal" style="margin-bottom:32px;">
+            <span class="eyebrow">Trusted Placement Categories</span>
+            <h2 class="serif-title section-title">
+              Crafted to anchor <span class="serif-italic">calm</span> interiors.
+            </h2>
+          </div>
+
+          <div class="logo-strip reveal" aria-label="Ideal installation environments">
+            <span>Corporate Lobbies</span>
+            <span>Boutique Hotels</span>
+            <span>Wellness Clinics</span>
+            <span>Design Studios</span>
+            <span>Private Residences</span>
+          </div>
+
+          <div class="quotes-grid reveal">
+            <blockquote class="quote-card">
+              <p>“Our waiting area immediately feels quieter and warmer—patients naturally pause to watch the sand patterns unfold.”</p>
+              <footer><strong>Wellness Clinic Placement</strong> · Sample Quote (Replace with Verified Review)</footer>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>“It gives our Hyderabad reception an understated gallery presence without any loud screens or visual clutter.”</p>
+              <footer><strong>Architecture Studio</strong> · Sample Quote (Replace with Verified Review)</footer>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>“Subtle lighting, whisper-quiet motion, and effortless daily scheduling through the companion app.”</p>
+              <footer><strong>Executive Office Lobby</strong> · Sample Quote (Replace with Verified Review)</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SINGLE-PRODUCT BUY BOX (#order — Direct Checkout Funnel) -->
+      <section class="section section--alt" id="order">
+        <div class="container">
+          <div class="buy-grid">
+            <div class="reveal">
+              <div class="gallery-main">
+                <img
+                  id="buyMainImg"
+                  src="assets/header-1.jpeg"
+                  alt="Tarang Basic Reception Table main gallery photo"
+                  class="tarang-photo"
+                />
+              </div>
+              <div class="gallery-thumbs" role="group" aria-label="Product photos">
+                <button
+                  type="button"
+                  class="thumb-btn is-active"
+                  data-src="assets/header-1.jpeg"
+                  data-alt="Tarang Basic Reception Table in sunlit lobby"
+                >
+                  <img src="assets/header-1.jpeg" alt="Lobby view thumbnail" class="tarang-photo" />
+                </button>
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-src="assets/use-case/1.jpeg"
+                  data-alt="Executive corporate reception placement"
+                >
+                  <img src="assets/use-case/1.jpeg" alt="Corporate view thumbnail" class="tarang-photo" />
+                </button>
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-src="assets/use-case/2.jpeg"
+                  data-alt="Warm sanctuary home and studio placement"
+                >
+                  <img src="assets/use-case/2.jpeg" alt="Studio view thumbnail" class="tarang-photo" />
+                </button>
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-src="assets/use-case/3.jpeg"
+                  data-alt="Boutique hotel reception lounge placement"
+                >
+                  <img src="assets/use-case/3.jpeg" alt="Hotel lobby thumbnail" class="tarang-photo" />
+                </button>
+              </div>
+            </div>
+
+            <div class="buy-panel reveal">
+              <div class="ref-pill" id="refPill"></div>
+
+              <div class="buy-badges">
+                <span class="badge badge--green">In Stock</span>
+                <span class="badge">Made in India</span>
+                <span class="badge">1-Year Warranty</span>
+              </div>
+
+              <h2 class="serif-title buy-title">Tarang Basic Reception Table</h2>
+
+              <div class="buy-price-row">
+                <span class="buy-price">₹ [Confirm Final Price]</span>
+                <span class="buy-price-note">White-glove delivery · GST as applicable</span>
+              </div>
+
+              <div class="option-group">
+                <div class="option-label">
+                  <span>Wood Finish</span>
+                  <span id="finishLabel">Classic Walnut</span>
+                </div>
+                <div class="variant-pills">
+                  <button type="button" class="variant-pill is-active" data-finish="Classic Walnut">
+                    Classic Walnut
+                  </button>
+                  <button type="button" class="variant-pill" data-finish="Natural Teak">
+                    Natural Teak
+                  </button>
+                  <button type="button" class="variant-pill" data-finish="Woody Espresso">
+                    Woody Espresso
+                  </button>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <div class="option-label">
+                  <span>Quantity</span>
+                  <span>Bulk / multi-floor quotes via WhatsApp</span>
+                </div>
+                <div class="qty-row">
+                  <div class="qty-stepper" aria-label="Quantity selector">
+                    <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                    <span id="qtyValue">1</span>
+                    <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="buy-ctas">
+                <button type="button" id="buyNowBtn" class="btn btn--primary btn--full">
+                  Buy Now — Direct Checkout
+                </button>
+                <a
+                  id="waBuyBtn"
+                  href="https://wa.me/918121514692"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--full"
+                >
+                  Ask on WhatsApp (+91 81215 14692)
+                </a>
+              </div>
+
+              <div class="razorpay-strip">
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Razorpay Secure Checkout
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M20 7h-9M14 17H5M17 7l3 3-3 3M8 17l-3-3 3-3" />
+                  </svg>
+                  UPI · Cards · Netbanking
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  1-Year Warranty Included
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                  White-Glove Dispatch
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ ACCORDION -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Questions &amp; Answers</span>
+            <h2 class="serif-title section-title">
+              Everything before you <span class="serif-italic">place your order</span>.
+            </h2>
+          </div>
+
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Is the motor quiet enough for a clinic or executive reception?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Yes. Tarang uses precision micro-stepping robotics engineered specifically for whisper-quiet
+                  continuous operation so it blends naturally into quiet waiting rooms, therapy spaces, and offices.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>How does white-glove delivery and setup work across India?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Each unit ships securely from Hyderabad with white-glove handling. Final dispatch timeline,
+                  crate protection, and pan-India delivery windows will be confirmed right before checkout and on WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>What does the 1-year warranty cover?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Tarang provides a 1-year manufacturer warranty backed directly by our Hyderabad engineering team.
+                  Full policy terms will link directly from the Shopify footer before launch.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Can I request custom wood finishes, engraving, or bulk pricing?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Yes. Tap the WhatsApp button to discuss custom finishes, corporate logo sand patterns, or
+                  multi-unit orders for hotels, hospitals, and architecture firms.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Which payment methods are supported at checkout?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Once connected to Shopify India, checkout is powered securely by Razorpay supporting UPI,
+                  credit/debit cards, netbanking, and major wallets in INR (₹).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img
+                src="assets/logo.png"
+                alt="Tarang mark"
+                width="30"
+                height="30"
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(0.92) sepia(0.12);"
+              />
+              <span class="footer-brand">TARANG</span>
+            </div>
+            <div class="footer-tagline">art on motion</div>
+            <p class="footer-copy">
+              Gallery-grade kinetic sand art tables precision-engineered by SreeVia AI in Hyderabad, India.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#motion">Interactive Motion</a>
+            <a href="#spaces">Ideal Spaces</a>
+            <a href="#specs">Specifications</a>
+            <a href="#order">Order Now</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Concierge</h4>
+            <a href="tel:+918121514692">+91 81215 14692</a>
+            <a href="mailto:info@sreeviaai.com">info@sreeviaai.com</a>
+            <p>Mon–Sat · 09:00–18:00 IST</p>
+            <div class="footer-policy-links">
+              <button type="button" class="policy-link" data-policy="shipping">Shipping</button>
+              <button type="button" class="policy-link" data-policy="warranty">1-Yr Warranty</button>
+              <button type="button" class="policy-link" data-policy="returns">Returns</button>
+              <button type="button" class="policy-link" data-policy="privacy">Privacy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Tarang Kinetic Art (SreeVia AI). All rights reserved.</span>
+          <span>Static Preview · Ready for Shopify OS 2.0 &amp; GitHub Pages</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Consultation Button -->
+    <a
+      id="waFloat"
+      class="wa-float"
+      href="https://wa.me/918121514692"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Tarang on WhatsApp"
+      title="Ask Tarang on WhatsApp"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.92 11.92 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.89 9.89 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.85-9.93 9.85Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+        />
+      </svg>
+    </a>
+
+    <!-- Mobile Sticky Buy Bar (appears below hero on mobile screens) -->
+    <div class="mobile-sticky-bar" id="mobileStickyBar">
+      <div class="mobile-sticky-bar__info">
+        <strong>Tarang Reception Table</strong>
+        <span>Made in India · 1-Yr Warranty</span>
+      </div>
+      <a href="#order" class="btn btn--primary">Order Now</a>
+    </div>
+
+    <!-- Static Razorpay Checkout Preview Modal -->
+    <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close checkout preview">×</button>
+        <span class="eyebrow">Checkout Preview</span>
+        <h3 class="serif-title" id="modalTitle" style="font-size:30px;margin-top:8px;">
+          Ready for Razorpay
+        </h3>
+        <div class="modal-summary">
+          <div class="modal-summary-row"><span>Product</span><strong>Tarang Basic Reception Table</strong></div>
+          <div class="modal-summary-row"><span>Finish</span><strong id="mFinish">Classic Walnut</strong></div>
+          <div class="modal-summary-row"><span>Quantity</span><strong id="mQty">1</strong></div>
+          <div class="modal-summary-row"><span>Price</span><strong id="mPrice">₹ [Confirm Final Price]</strong></div>
+          <div class="modal-summary-row"><span>Attribution</span><strong id="mRef">Direct / Ad Traffic</strong></div>
+        </div>
+        <p class="modal-note">
+          This is the <strong>static HTML preview</strong> ready for GitHub Pages or localhost tunneling.
+          When connected to Shopify India, this button launches the live <strong>Shopify Checkout → Razorpay (UPI / Cards / Netbanking)</strong> flow and records GoAffPro affiliate commissions automatically.
+        </p>
+        <a
+          href="https://wa.me/918121514692"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--full"
+        >
+          Confirm Order Inquiry on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Policy Drawer Modal (Footer Compliance Links) -->
+    <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="policyTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="policyClose" aria-label="Close policy modal">×</button>
+        <span class="eyebrow">Store Policy</span>
+        <h3 class="serif-title" id="policyTitle" style="font-size:30px;margin-top:8px;">Policy</h3>
+        <div class="policy-body" id="policyBody"></div>
+        <p class="modal-note" style="margin-top:14px;">
+          Exact legal policy text will be synced from SreeVia AI / Tarang before live Shopify ad launch.
+        </p>
+        <button type="button" class="btn btn--outline btn--full" id="policyDone">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
