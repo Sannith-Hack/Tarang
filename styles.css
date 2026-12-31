@@ -1197,8 +1197,8 @@ input:focus-visible {
 
 .gallery-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
   margin-top: 14px;
 }
 
@@ -2150,8 +2150,8 @@ input:focus-visible {
     font-size: 27px;
   }
   .gallery-thumbs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
   }
 }
 
@@ -2425,8 +2425,8 @@ input:focus-visible {
   }
 
   .gallery-thumbs {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
   }
 
   .razorpay-strip {
