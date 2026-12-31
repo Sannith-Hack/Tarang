@@ -99,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const reserveBtn = document.getElementById("reserveBtn");
   const payFullBtn = document.getElementById("payFullBtn");
   const stickySub = document.getElementById("stickySub");
+  const splitAdvanceLabel = document.getElementById("splitAdvanceLabel");
 
   const refreshWaLinks = () => {
     const generalUrl = buildWhatsAppUrl("general");
@@ -112,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { fullTotal, advanceTotal } = getTotals();
     if (qtyValue) qtyValue.textContent = String(TARANG_CONFIG.qty);
     if (displayTotalPrice) displayTotalPrice.textContent = formatINR(fullTotal);
+    if (splitAdvanceLabel) splitAdvanceLabel.textContent = formatINR(advanceTotal);
     if (reserveBtn) reserveBtn.textContent = `Reserve with 50% Advance · ${formatINR(advanceTotal)}`;
     if (payFullBtn) payFullBtn.textContent = `Pay In Full • ${formatINR(fullTotal)}`;
     if (qtySummary) {
